@@ -1,6 +1,9 @@
 plugins {
-    kotlin("jvm") version "1.9.0"
+    kotlin("jvm") version "2.2.0"
 }
+
+group = "camp.nextstep.edu"
+version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
@@ -11,11 +14,10 @@ dependencies {
     implementation("com.github.woowacourse-projects:mission-utils:1.1.0")
 }
 
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
-    }
+kotlin {
+    jvmToolchain(21)
 }
+
 
 tasks {
     test {
