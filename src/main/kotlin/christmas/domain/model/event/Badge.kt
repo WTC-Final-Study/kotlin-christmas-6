@@ -1,4 +1,4 @@
-package christmas.domain.model
+package christmas.domain.model.event
 
 enum class Badge(val label: String, val baseAmount: Int) {
     SANTA("산타", 20_000),

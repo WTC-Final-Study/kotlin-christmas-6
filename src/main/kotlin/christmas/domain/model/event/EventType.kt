@@ -1,4 +1,4 @@
-package christmas.domain.model
+package christmas.domain.model.event
 
 enum class EventType(val title: String) {
     CHRISTMAS("크리스마스 디데이 할인"),

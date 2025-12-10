@@ -1,4 +1,7 @@
-package christmas.domain.model
+package christmas.domain.model.event
+
+import christmas.domain.model.event.EventType
+import christmas.domain.model.Menu
 
 sealed class Benefit {
     abstract val type: EventType
