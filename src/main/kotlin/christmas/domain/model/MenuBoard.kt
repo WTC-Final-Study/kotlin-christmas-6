@@ -1,7 +1,7 @@
 package christmas.domain.model
 
-class MenuBoard {
-    private val menu = listOf(
+object MenuBoard {
+    private val menus = listOf(
         Menu("양송이수프", 6_000, Category.APPETIZER),
         Menu("타파스", 5_500, Category.APPETIZER),
         Menu("시저샐러드", 8_000, Category.APPETIZER),
@@ -18,7 +18,7 @@ class MenuBoard {
         Menu("샴페인", 25_000, Category.DRINK),
     )
 
-    fun find(name:String): Menu?{
-        return menu.find { it.name == name }
+    fun find(name: String): Menu? {
+        return menus.find { it.name == name }
     }
 }
