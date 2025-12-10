@@ -1,6 +1,6 @@
 package christmas.domain.model.event
 
-enum class Badge(val label: String, val baseAmount: Int) {
+enum class Badge(val label: String, val threshold: Int) {
     SANTA("산타", 20_000),
     TREE("트리", 10_000),
     STAR("별", 5_000),
@@ -9,9 +9,9 @@ enum class Badge(val label: String, val baseAmount: Int) {
     companion object {
         fun getBadge(total: Int): Badge {
             return when {
-                total >= SANTA.baseAmount -> SANTA
-                total >= TREE.baseAmount -> TREE
-                total >= STAR.baseAmount -> STAR
+                total >= SANTA.threshold -> SANTA
+                total >= TREE.threshold -> TREE
+                total >= STAR.threshold -> STAR
                 else -> NONE
             }
         }

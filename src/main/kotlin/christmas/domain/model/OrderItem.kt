@@ -1,6 +1,6 @@
 package christmas.domain.model
 
-data class Order(
+data class OrderItem(
     val menu: Menu,
     val quantity: Int
 ) {
