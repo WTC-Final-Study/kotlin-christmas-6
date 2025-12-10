@@ -2,7 +2,6 @@ package christmas.domain.model.event
 
 import christmas.domain.model.Category
 import christmas.domain.model.Menu
-import christmas.domain.model.OrderItem
 import java.time.LocalDate
 
 class GiftEvent(
@@ -16,11 +15,8 @@ class GiftEvent(
 ) {
     private val type = EventType.GIFT
 
-    fun getGiftBenefit(date: LocalDate, orderItems: List<OrderItem>): Benefit? {
-        if (!canApply(date)) return null
-
-        val total = orderItems.sumOf { it.totalAmount }
-        if (total < threshold) return null
+    fun getGiftBenefit(date: LocalDate, total: Int): Benefit? {
+        if (!canApply(date, total)) return null
 
         return Benefit.Gift(
             type = type,
@@ -29,7 +25,8 @@ class GiftEvent(
         )
     }
 
-    private fun canApply(date: LocalDate): Boolean {
-        return !date.isBefore(startDate) && !date.isAfter(endDate)
+    private fun canApply(date: LocalDate, total: Int): Boolean {
+        return total >= threshold
+                && !date.isBefore(startDate) && !date.isAfter(endDate)
     }
 }
