@@ -1,7 +1,7 @@
 package christmas.domain.model.event
 
 import christmas.domain.model.Category
-import christmas.domain.model.OrderItem
+import christmas.domain.model.OrderItems
 import java.time.DayOfWeek
 import java.time.LocalDate
 
@@ -18,9 +18,9 @@ class WeekDaysEvent(
 ) {
     private val type = EventType.WEEKDAYS
 
-    fun getWeekDaysDiscount(date: LocalDate, orderedItems: List<OrderItem>): Benefit? {
+    fun getWeekDaysDiscount(date: LocalDate, orderedItems: OrderItems): Benefit? {
         if (!canApply(date)) return null
-        val targets = orderedItems.filter { it.menu.category == targetCategory }
+        val targets = orderedItems.getByCategory(targetCategory)
         if (targets.isEmpty()) return null
 
         return Benefit.Discount(
