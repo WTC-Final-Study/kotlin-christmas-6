@@ -5,5 +5,6 @@ data class BenefitResult(
 ) {
     val totalDiscount get() = benefits.sumOf { it.discountAmount }
     val badge get() = Badge.getBadge(totalDiscount)
-    val gift get() = benefits.find { it.type == EventType.GIFT }
+    val gift: Benefit.Gift?
+        get() = benefits.find { it is Benefit.Gift } as? Benefit.Gift
 }

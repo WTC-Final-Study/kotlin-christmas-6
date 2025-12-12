@@ -15,7 +15,7 @@ class GiftEvent(
 ) {
     private val type = EventType.GIFT
 
-    fun getGiftBenefit(date: LocalDate, total: Int): Benefit? {
+    fun getGiftBenefit(date: LocalDate, total: Int): Benefit.Gift? {
         if (!canApply(date, total)) return null
 
         return Benefit.Gift(
