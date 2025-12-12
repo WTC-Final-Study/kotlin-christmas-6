@@ -1,5 +1,6 @@
 package christmas.view
 
+import christmas.constant.OutputMessage
 import christmas.domain.model.OrderItem
 import christmas.domain.model.OrderResult
 import christmas.domain.model.event.Badge

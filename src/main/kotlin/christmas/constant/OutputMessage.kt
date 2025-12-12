@@ -1,4 +1,4 @@
-package christmas.view
+package christmas.constant
 
 enum class OutputMessage(val text: String) {
     VISIT_DATE_PROMPT("안녕하세요! 우테코 식당 %d월 이벤트 플래너입니다.\n%d월 중 식당 예상 방문 날짜는 언제인가요? (숫자만 입력해 주세요!)"),
