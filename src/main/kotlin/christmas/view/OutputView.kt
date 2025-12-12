@@ -8,8 +8,8 @@ import java.time.LocalDate
 
 object OutputView {
 
-    fun displayVisitDatePrompt() {
-        println(OutputMessage.VISIT_DATE_PROMPT)
+    fun displayVisitDatePrompt(month: Int) {
+        println(OutputMessage.VISIT_DATE_PROMPT.format(month, month))
     }
 
     fun displayOrderPrompt() {
@@ -47,11 +47,15 @@ object OutputView {
         displayGift(benefit)
 
         println(OutputMessage.RESULT_LABEL.format("혜택 내역"))
-        benefit.benefits.forEach {
-            println(OutputMessage.BENEFIT_FORMAT.format(it.type.title, it.discountAmount))
+        if(benefit.benefits.isEmpty()){
+            println("없음")
+        }else{
+            benefit.benefits.forEach {
+                println(OutputMessage.BENEFIT_FORMAT.format(it.type.title, it.discountAmount))
+            }
         }
 
-        println(OutputMessage.RESULT_LABEL.format("총 혜택 금액"))
+        println(OutputMessage.RESULT_LABEL.format("총혜택 금액"))
         println(OutputMessage.DISCOUNT_AMOUNT_FORMAT.format(benefit.totalDiscount))
     }
 
@@ -75,5 +79,9 @@ object OutputView {
             return
         }
         println(badge.label)
+    }
+
+    fun displayError(message: String) {
+        println(message)
     }
 }
