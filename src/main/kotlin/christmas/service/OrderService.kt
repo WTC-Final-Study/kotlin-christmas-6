@@ -14,6 +14,7 @@ object OrderService {
             val name = orderSplit[0]
             val quantity = orderSplit[1].toIntOrNull()
             require(quantity != null) { ErrorMessage.INVALID_ORDER.toString() }
+            require(quantity >= 1) { ErrorMessage.INVALID_ORDER.toString() }
 
             val order = Order(name, quantity)
             result.add(order)
