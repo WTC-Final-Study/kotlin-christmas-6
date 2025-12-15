@@ -3,13 +3,14 @@ package christmas.controller
 import christmas.constant.ErrorMessage
 import christmas.model.OrderList
 import christmas.service.DateService
+import christmas.service.OrderService
 import christmas.view.InputView
 import christmas.view.OutputView
 
 class ChristmasController {
     fun run() {
         val day = getDay()
-        val orderList = getMenu()
+        val orderList = getOrder()
     }
 
     private fun getDay(): Int {
@@ -24,12 +25,14 @@ class ChristmasController {
         }
     }
 
-    private fun getMenu(): OrderList {
+    private fun getOrder(): OrderList {
         while(true) {
             try{
-                val inputMenu = InputView.inputMenu()
+                val inputOrder = InputView.inputMenu()
+                val orderList = OrderService.parseOrder(inputOrder)
+                return orderList
             }catch(e: IllegalArgumentException) {
-
+                OutputView.printError(ErrorMessage.INVALID_ORDER.toString())
             }
         }
     }
