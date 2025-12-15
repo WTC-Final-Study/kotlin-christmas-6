@@ -30,6 +30,7 @@ class ChristmasController {
             try{
                 val inputOrder = InputView.inputMenu()
                 val orderList = OrderService.parseOrder(inputOrder)
+                OrderService.validateOrder(orderList)
                 return orderList
             }catch(e: IllegalArgumentException) {
                 OutputView.printError(ErrorMessage.INVALID_ORDER.toString())

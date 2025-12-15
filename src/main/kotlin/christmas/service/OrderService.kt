@@ -21,4 +21,9 @@ object OrderService {
 
         return OrderList(result)
     }
+
+    fun validateOrder(orderList: OrderList) {
+        val totalQuantity = orderList.getTotalQuantity()
+        require(totalQuantity in 1..20) { ErrorMessage.INVALID_ORDER.toString() }
+    }
 }
