@@ -26,6 +26,15 @@ object EventService {
         return discount
     }
 
+    fun calculateDiscountPrice(events: List<Event>, gift: Boolean): Int {
+        var total = 0
+        events.forEach { event ->
+            total += event.discountPrice
+        }
+        if(gift) total +=25000
+        return total
+    }
+
     private fun calculateChristmas(date: LocalDate): Event {
         val day = date.dayOfMonth
         val discount = 1000 + (100 * day - 1)

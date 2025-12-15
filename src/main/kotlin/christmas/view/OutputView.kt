@@ -3,6 +3,7 @@ package christmas.view
 import christmas.constant.OutputMessage
 import christmas.model.Event
 import christmas.model.EventCategory
+import java.text.DecimalFormat
 
 object OutputView {
 
@@ -46,6 +47,34 @@ object OutputView {
 
         if(gift) {
             println(OutputMessage.EVENT_GIFT.event(25000))
+        }
+    }
+
+    fun printTotalDiscount(value: Int) {
+        println(OutputMessage.TOTAL_DISCOUNT_TITLE.toString())
+        val format = DecimalFormat("#,###")
+        println("-${format.format(value)}원")
+    }
+
+    fun printResultPrice(price: Int, discount: Int) {
+        println(OutputMessage.RESULT_PRICE_TITLE.toString())
+        val format = DecimalFormat("#,###")
+        val value = price - discount
+        println("-${format.format(value)}원")
+        println(OutputMessage.EVENT_BADGE.toString())
+        when {
+            value >= 20000 -> {
+                println("산타")
+            }
+            value >= 10000 -> {
+                println("트리")
+            }
+            value >= 5000 -> {
+                println("별")
+            }
+            else ->{
+                println("없음")
+            }
         }
     }
 }
