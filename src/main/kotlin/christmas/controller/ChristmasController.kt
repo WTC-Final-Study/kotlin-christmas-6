@@ -10,7 +10,9 @@ import christmas.view.OutputView
 class ChristmasController {
     fun run() {
         val day = getDay()
+        val localDate = DateService.parseLocalDate(day)
         val orderList = getOrder()
+        OutputView.printPreview(DateService.formatMMDD(localDate))
     }
 
     private fun getDay(): Int {
@@ -20,7 +22,7 @@ class ChristmasController {
                 val day = DateService.validateInputDay(inputDay)
                 return day
             }catch(e: IllegalArgumentException) {
-                OutputView.printError(ErrorMessage.INVALID_DAY.toString())
+                OutputView.print(ErrorMessage.INVALID_DAY.toString())
             }
         }
     }
@@ -33,7 +35,7 @@ class ChristmasController {
                 OrderService.validateOrder(orderList)
                 return orderList
             }catch(e: IllegalArgumentException) {
-                OutputView.printError(ErrorMessage.INVALID_ORDER.toString())
+                OutputView.print(ErrorMessage.INVALID_ORDER.toString())
             }
         }
     }
