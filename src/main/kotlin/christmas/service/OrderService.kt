@@ -1,6 +1,7 @@
 package christmas.service
 
 import christmas.constant.ErrorMessage
+import christmas.model.Menu
 import christmas.model.MenuList
 import christmas.model.Order
 import christmas.model.OrderList
@@ -27,9 +28,11 @@ object OrderService {
     fun validateOrder(orderList: OrderList) {
         val totalQuantity = orderList.getTotalQuantity()
         require(totalQuantity in 1..20) { ErrorMessage.INVALID_ORDER.toString() }
-
+        val menuList = mutableSetOf<String>()
         orderList.list.forEach { order ->
             require(MenuList.get(order.name) != null) { ErrorMessage.INVALID_ORDER.toString() }
+            require(!menuList.contains(order.name)) { ErrorMessage.INVALID_ORDER.toString() }
+            menuList.add(order.name)
         }
     }
 }
