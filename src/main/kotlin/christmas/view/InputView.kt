@@ -10,4 +10,9 @@ object InputView {
         println(OutputMessage.INPUT_DAY.toString())
         return Console.readLine()
     }
+
+    fun inputMenu(): String {
+        println(OutputMessage.INPUT_MENU.toString())
+        return Console.readLine()
+    }
 }
