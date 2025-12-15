@@ -1,6 +1,7 @@
 package christmas.controller
 
 import christmas.constant.ErrorMessage
+import christmas.constant.OutputMessage
 import christmas.model.OrderList
 import christmas.service.DateService
 import christmas.service.OrderService
@@ -13,6 +14,7 @@ class ChristmasController {
         val localDate = DateService.parseLocalDate(day)
         val orderList = getOrder()
         OutputView.printPreview(DateService.formatMMDD(localDate))
+        printOrderList(orderList)
     }
 
     private fun getDay(): Int {
@@ -37,6 +39,13 @@ class ChristmasController {
             }catch(e: IllegalArgumentException) {
                 OutputView.print(ErrorMessage.INVALID_ORDER.toString())
             }
+        }
+    }
+
+    private fun printOrderList(orderList: OrderList) {
+        println(OutputMessage.ORDER_LIST.toString())
+        orderList.list.forEach { order ->
+            println("${order.name} ${order.quantity}개")
         }
     }
 }
