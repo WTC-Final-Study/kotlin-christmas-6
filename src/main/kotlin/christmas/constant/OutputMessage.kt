@@ -5,6 +5,8 @@ enum class OutputMessage(val text: String) {
     EVENT_PREVIEW("에 우테코 식당에 받을 이벤트 혜택 미리 보기!"),
 
     ORDER_LIST("<주문 메뉴>"),
+    ORDER_PRICE_BEFORE_DISCOUNT("<할인 전 총주문 금액>"),
+    ORDER_GIFT_TITLE("<증정 메뉴>"),
     GREET("안녕하세요! 우테코 식당 12월 이벤트 플래너입니다."),
     INPUT_DAY("12월 중 식당 예상 방문 날짜는 언제인가요? (숫자만 입력해 주세요!)");
 

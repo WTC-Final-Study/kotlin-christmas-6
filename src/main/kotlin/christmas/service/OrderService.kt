@@ -35,4 +35,16 @@ object OrderService {
             menuList.add(order.name)
         }
     }
+
+    fun calculateTotalPrice(orderList: OrderList): Int {
+        var total = 0
+        orderList.list.forEach { order ->
+            total += MenuList.get(order.name)!!.price * order.quantity
+        }
+        return total
+    }
+
+    fun canGetGift(totalPrice: Int): Boolean {
+        return totalPrice >= 120000
+    }
 }

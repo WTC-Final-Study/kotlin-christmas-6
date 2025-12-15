@@ -15,6 +15,8 @@ class ChristmasController {
         val orderList = getOrder()
         OutputView.printPreview(DateService.formatMMDD(localDate))
         printOrderList(orderList)
+        val price = printTotalPrice(orderList)
+        printGift(price)
     }
 
     private fun getDay(): Int {
@@ -47,5 +49,16 @@ class ChristmasController {
         orderList.list.forEach { order ->
             println("${order.name} ${order.quantity}개")
         }
+    }
+
+    private fun printTotalPrice(orderList: OrderList): Int {
+        val price = OrderService.calculateTotalPrice(orderList)
+        OutputView.printTotalPrice(price)
+        return price
+    }
+
+    private fun printGift(totalPrice: Int) {
+        val gift = OrderService.canGetGift(totalPrice)
+        OutputView.printCanGift(gift)
     }
 }
