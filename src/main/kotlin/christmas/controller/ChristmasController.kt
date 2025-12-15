@@ -2,11 +2,14 @@ package christmas.controller
 
 import christmas.constant.ErrorMessage
 import christmas.constant.OutputMessage
+import christmas.model.Order
 import christmas.model.OrderList
 import christmas.service.DateService
+import christmas.service.EventService
 import christmas.service.OrderService
 import christmas.view.InputView
 import christmas.view.OutputView
+import java.time.LocalDate
 
 class ChristmasController {
     fun run() {
@@ -16,7 +19,8 @@ class ChristmasController {
         OutputView.printPreview(DateService.formatMMDD(localDate))
         printOrderList(orderList)
         val price = printTotalPrice(orderList)
-        printGift(price)
+        val gift = printGift(price)
+        printEventList(localDate, orderList, gift)
     }
 
     private fun getDay(): Int {
@@ -57,8 +61,25 @@ class ChristmasController {
         return price
     }
 
-    private fun printGift(totalPrice: Int) {
+    private fun printGift(totalPrice: Int): Boolean {
         val gift = OrderService.canGetGift(totalPrice)
         OutputView.printCanGift(gift)
+        return gift
+    }
+
+    private fun printEventList(localDate: LocalDate, orderList: OrderList, gift: Boolean) {
+        val isBeforeChristmas = DateService.isBeforeChristmas(localDate)
+        val isWeekend = DateService.isWeekend(localDate)
+        val isSpecialDay = DateService.isSpecialDay(localDate)
+
+        val events = EventService.calculateEvent(
+            isBeforeChristmas,
+            isWeekend,
+            isSpecialDay,
+            localDate,
+            orderList.list
+        )
+
+        OutputView.printEvent(events, gift)
     }
 }
