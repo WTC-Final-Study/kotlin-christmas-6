@@ -1,13 +1,15 @@
 package christmas.controller
 
-import christmas.constant.InputMessage
-import christmas.constant.OutputMessage
+import christmas.constant.message.InputMessage
+import christmas.constant.message.OutputMessage
+import christmas.service.OrderService
 import christmas.util.InputValidator
 import christmas.view.InputView
 
 class ChristmasController {
 
     fun run() {
+        OrderService.initMenus()
         println(OutputMessage.WELCOME.toString())
         val day = inputDay()
     }

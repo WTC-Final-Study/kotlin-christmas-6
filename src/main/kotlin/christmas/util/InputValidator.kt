@@ -1,6 +1,6 @@
 package christmas.util
 
-import christmas.constant.ErrorMessage
+import christmas.constant.message.ErrorMessage
 
 object InputValidator {
 
