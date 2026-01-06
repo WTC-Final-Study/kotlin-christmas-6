@@ -5,6 +5,7 @@ import christmas.constant.message.OutputMessage
 import christmas.service.OrderService
 import christmas.util.InputValidator
 import christmas.view.InputView
+import christmas.view.OutputView
 
 class ChristmasController {
 
@@ -12,6 +13,7 @@ class ChristmasController {
         println(OutputMessage.WELCOME.toString())
         val day = inputDay()
         inputOrder()
+        printResult(day)
     }
 
     private fun inputDay(): Int {
@@ -36,5 +38,10 @@ class ChristmasController {
                 println(e.message)
             }
         }
+    }
+
+    private fun printResult(day: Int) {
+        OutputView.printPreview(day)
+        OutputView.printOrderList(OrderService.getOrders())
     }
 }
