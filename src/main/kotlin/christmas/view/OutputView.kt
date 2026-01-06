@@ -2,6 +2,7 @@ package christmas.view
 
 import christmas.constant.message.OutputMessage
 import christmas.model.Menu
+import java.text.DecimalFormat
 
 object OutputView {
 
@@ -14,5 +15,12 @@ object OutputView {
         orders.forEach { (menu, amount) ->
             println("${menu.name} ${amount}개")
         }
+    }
+
+    fun printOriginalPrice(price: Int) {
+        println()
+        val decimal = DecimalFormat("#,###")
+        println(OutputMessage.ORIGINAL_PRICE.toString())
+        println("${decimal.format(price)}원")
     }
 }
