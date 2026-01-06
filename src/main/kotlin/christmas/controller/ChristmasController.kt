@@ -14,6 +14,7 @@ class ChristmasController {
         println(OutputMessage.WELCOME.toString())
         val day = inputDay()
         inputOrder()
+        calculateEvent(day)
         printResult(day)
     }
 
@@ -39,6 +40,10 @@ class ChristmasController {
                 println(e.message)
             }
         }
+    }
+
+    private fun calculateEvent(day: Int) {
+
     }
 
     private fun printResult(day: Int) {
