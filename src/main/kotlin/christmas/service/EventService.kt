@@ -17,6 +17,16 @@ object EventService {
         return Event(christmasEvent, weekdayEvent, weekendEvent, specialEvent, giveEvent)
     }
 
+    fun getTotalEventPrice(event: Event): Int {
+        var total = 0
+        total += event.christmas
+        total += event.give
+        total += event.weekday
+        total += event.weekend
+        total += event.special
+        return total
+    }
+
     private fun calcChristmasEvent(day: Int): Int {
         if (day > 25) return 0
         val default = 1000

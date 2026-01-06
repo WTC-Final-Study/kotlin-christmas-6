@@ -11,7 +11,8 @@ enum class OutputMessage(val text: String) {
     WEEKDAY("평일 할인:"),
     WEEKEND("주말 할인:"),
     SPECIAL("특별 할인"),
-    GIVE_EVENT("증정 이벤트:");
+    GIVE_EVENT("증정 이벤트:"),
+    TOTAL("<총혜택 금액>");
 
     override fun toString(): String {
         return text

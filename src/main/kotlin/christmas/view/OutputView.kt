@@ -55,4 +55,11 @@ object OutputView {
             println("${OutputMessage.GIVE_EVENT} -${decimal.format(event.give)}원")
         }
     }
+
+    fun printTotal(totalPrice: Int) {
+        println()
+        println(OutputMessage.TOTAL.toString())
+        val decimal = DecimalFormat("#,###")
+        println("-${decimal.format(totalPrice)}원")
+    }
 }
