@@ -38,4 +38,12 @@ class EventServiceTest {
         val test = EventService.calculateEvent(24, OrderService.getOrders())
         assertEquals(expect.special, test.special)
     }
+
+    @Test
+    fun `증정 이벤트 계산`() {
+        OrderService.checkOrder("티본스테이크-3,바비큐립-1,초코케이크-2,제로콜라-1")
+        var expect = Event(0,4046,4046,1000,25000)
+        val test = EventService.calculateEvent(24, OrderService.getOrders())
+        assertEquals(expect.give, test.give)
+    }
 }
