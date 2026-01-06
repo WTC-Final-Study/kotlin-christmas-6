@@ -29,4 +29,12 @@ class InputValidatorTest {
             InputValidator.validateDay(input)
         }
     }
+
+    @Test
+    fun `주문이 잘못된 형식으로 입력되면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "해산물파스타2,레드와인3"
+            InputValidator.validateOrder(input)
+        }
+    }
 }

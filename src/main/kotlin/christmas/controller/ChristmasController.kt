@@ -31,6 +31,7 @@ class ChristmasController {
         while (true) {
             try {
                 val order = InputView.input(InputMessage.ORDER.toString())
+                InputValidator.validateOrder(order)
             } catch (e: Exception) {
                 println(e.message)
             }
