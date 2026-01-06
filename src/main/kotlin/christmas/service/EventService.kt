@@ -11,7 +11,8 @@ object EventService {
     fun calculateEvent(day: Int, orders: Map<Menu, Int>): Event {
         val christmasEvent = calcChristmasEvent(day)
         val weekdayEvent = calcWeekdayEvent(day, orders)
-        return Event(christmasEvent, weekdayEvent, 0, 0, 0)
+        val weekendEvent = calcWeekendEvent(day, orders)
+        return Event(christmasEvent, weekdayEvent, weekendEvent, 0, 0)
     }
 
     private fun calcChristmasEvent(day: Int): Int {
@@ -26,6 +27,17 @@ object EventService {
         var totalEvent = 0
         orders.forEach { (menu, amount) ->
             if (menu.category == Category.DESERT) {
+                totalEvent += 2023 * amount
+            }
+        }
+        return totalEvent
+    }
+
+    private fun calcWeekendEvent(day: Int, orders: Map<Menu, Int>): Int {
+        if (getWeekOfDay(day) in DayOfWeek.SUNDAY ..DayOfWeek.THURSDAY) return 0
+        var totalEvent = 0
+        orders.forEach { (menu, amount) ->
+            if (menu.category == Category.MAIN) {
                 totalEvent += 2023 * amount
             }
         }
