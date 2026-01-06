@@ -9,7 +9,6 @@ import christmas.view.InputView
 class ChristmasController {
 
     fun run() {
-        OrderService.initMenus()
         println(OutputMessage.WELCOME.toString())
         val day = inputDay()
         inputOrder()
@@ -32,6 +31,7 @@ class ChristmasController {
             try {
                 val order = InputView.input(InputMessage.ORDER.toString())
                 InputValidator.validateOrder(order)
+                OrderService.checkOrder(order)
             } catch (e: Exception) {
                 println(e.message)
             }
