@@ -7,6 +7,10 @@ import java.text.DecimalFormat
 
 object OutputView {
 
+    fun printError(error: String) {
+        println(error)
+    }
+
     fun printPreview(day: Int) {
         println(OutputMessage.PREVIEW_TITLE.toString().format(day))
     }

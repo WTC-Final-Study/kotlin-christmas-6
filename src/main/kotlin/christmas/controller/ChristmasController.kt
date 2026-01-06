@@ -1,5 +1,6 @@
 package christmas.controller
 
+import christmas.constant.message.ErrorMessage
 import christmas.constant.message.InputMessage
 import christmas.constant.message.OutputMessage
 import christmas.model.Event
@@ -26,7 +27,7 @@ class ChristmasController {
                 val day = InputView.input(InputMessage.DATE.toString())
                 InputValidator.validateDay(day)
                 return day.toInt()
-            } catch (e: Exception) {
+            } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }
@@ -38,7 +39,7 @@ class ChristmasController {
                 val order = InputView.input(InputMessage.ORDER.toString())
                 InputValidator.validateOrder(order)
                 return OrderService.checkOrder(order)
-            } catch (e: Exception) {
+            } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }
