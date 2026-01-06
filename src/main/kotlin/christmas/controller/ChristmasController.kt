@@ -2,6 +2,7 @@ package christmas.controller
 
 import christmas.constant.message.InputMessage
 import christmas.constant.message.OutputMessage
+import christmas.model.Event
 import christmas.service.EventService
 import christmas.service.OrderService
 import christmas.service.PriceCalculator
@@ -16,7 +17,7 @@ class ChristmasController {
         val day = inputDay()
         inputOrder()
         val event = EventService.calculateEvent(day, OrderService.getOrders())
-        printResult(day)
+        printResult(day, event)
     }
 
     private fun inputDay(): Int {
@@ -43,10 +44,11 @@ class ChristmasController {
         }
     }
 
-    private fun printResult(day: Int) {
+    private fun printResult(day: Int, event: Event) {
         val originalPrice = PriceCalculator.calculateOriginalPrice(OrderService.getOrders())
         OutputView.printPreview(day)
         OutputView.printOrderList(OrderService.getOrders())
         OutputView.printOriginalPrice(originalPrice)
+        OutputView.printGive(event)
     }
 }

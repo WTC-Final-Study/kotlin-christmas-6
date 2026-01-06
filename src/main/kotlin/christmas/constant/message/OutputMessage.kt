@@ -4,7 +4,8 @@ enum class OutputMessage(val text: String) {
     WELCOME("안녕하세요! 우테코 식당 12월 이벤트 플래너입니다."),
     PREVIEW_TITLE("12월 %s일에 우테코 식당에서 받을 이벤트 혜택 미리 보기!\n"),
     ORDER_LIST("<주문 메뉴>"),
-    ORIGINAL_PRICE("<할인 전 총주문 금액>");
+    ORIGINAL_PRICE("<할인 전 총주문 금액>"),
+    GIVE("<증정 메뉴>");
 
     override fun toString(): String {
         return text
