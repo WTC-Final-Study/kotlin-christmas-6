@@ -69,4 +69,14 @@ object OutputView {
         val decimal = DecimalFormat("#,###")
         println("${decimal.format(afterPrice)}원")
     }
+
+    fun printBadge(eventPrice: Int) {
+        println()
+        println(OutputMessage.BADGE.toString())
+        when {
+            eventPrice >= 20000 -> println("산타")
+            eventPrice >= 10000 -> println("트리")
+            eventPrice >= 5000 -> println("별")
+        }
+    }
 }

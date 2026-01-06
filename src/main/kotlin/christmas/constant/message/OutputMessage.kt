@@ -13,7 +13,8 @@ enum class OutputMessage(val text: String) {
     SPECIAL("특별 할인"),
     GIVE_EVENT("증정 이벤트:"),
     TOTAL("<총혜택 금액>"),
-    EXPECT_PRICE("<할인 후 예상 결제 금액>");
+    EXPECT_PRICE("<할인 후 예상 결제 금액>"),
+    BADGE("<12월 이벤트 배지>");
 
     override fun toString(): String {
         return text

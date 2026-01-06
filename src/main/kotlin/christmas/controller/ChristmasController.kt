@@ -54,5 +54,6 @@ class ChristmasController {
         OutputView.printEvent(event)
         OutputView.printTotal(EventService.getTotalEventPrice(event))
         OutputView.printAfterEvent(afterPrice)
+        OutputView.printBadge(EventService.getTotalEventPrice(event))
     }
 }
