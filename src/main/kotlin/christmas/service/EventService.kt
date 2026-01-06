@@ -12,7 +12,8 @@ object EventService {
         val christmasEvent = calcChristmasEvent(day)
         val weekdayEvent = calcWeekdayEvent(day, orders)
         val weekendEvent = calcWeekendEvent(day, orders)
-        return Event(christmasEvent, weekdayEvent, weekendEvent, 0, 0)
+        val specialEvent = calcSpecialEvent(day)
+        return Event(christmasEvent, weekdayEvent, weekendEvent, specialEvent, 0)
     }
 
     private fun calcChristmasEvent(day: Int): Int {
@@ -42,6 +43,11 @@ object EventService {
             }
         }
         return totalEvent
+    }
+
+    private fun calcSpecialEvent(day: Int): Int {
+        if(getWeekOfDay(day) == DayOfWeek.SUNDAY || day == 25) return 1000
+        return 0
     }
 
     private fun getWeekOfDay(day: Int): DayOfWeek {
