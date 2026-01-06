@@ -37,4 +37,28 @@ class InputValidatorTest {
             InputValidator.validateOrder(input)
         }
     }
+
+    @Test
+    fun `메뉴 개수가 숫자로 입력되지 않으면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "해산물파스타-ㅇ,레드와인-2"
+            InputValidator.validateOrder(input)
+        }
+    }
+
+    @Test
+    fun `메뉴 개수가 1개 미만이면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "해산물파스타-0,레드와인-1"
+            InputValidator.validateOrder(input)
+        }
+    }
+
+    @Test
+    fun `메뉴 개수가 20개를 초과하면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "해산물파스타-10,레드와인-34"
+            InputValidator.validateOrder(input)
+        }
+    }
 }
