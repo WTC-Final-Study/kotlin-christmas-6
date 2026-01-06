@@ -9,8 +9,17 @@ class EventServiceTest {
 
     @Test
     fun `25일일 경우 크리스마스 할인이 3400원 적용된다`() {
+        OrderService.checkOrder("티본스테이크-1,바비큐립-1,초코케이크-2,제로콜라-1")
         val expect = Event(3400,0,0,0,0)
-        val christmas = EventService.calculateEvent(25)
+        val christmas = EventService.calculateEvent(25, OrderService.getOrders())
         assertEquals(expect.christmas, christmas.christmas)
+    }
+
+    @Test
+    fun `평일 할인 계산`() {
+        OrderService.checkOrder("티본스테이크-1,바비큐립-1,초코케이크-2,제로콜라-1")
+        var expect = Event(0,4046,0,0,0)
+        val test = EventService.calculateEvent(13, OrderService.getOrders())
+        assertEquals(expect.weekday, test.weekday)
     }
 }
