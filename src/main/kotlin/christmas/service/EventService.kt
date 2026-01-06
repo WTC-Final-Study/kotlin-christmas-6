@@ -35,15 +35,18 @@ object EventService {
         return totalEvent
     }
 
+    // 금~토
     private fun calcWeekendEvent(day: Int, orders: Map<Menu, Int>): Int {
-        if (getWeekOfDay(day) in DayOfWeek.SUNDAY ..DayOfWeek.THURSDAY) return 0
-        var totalEvent = 0
-        orders.forEach { (menu, amount) ->
-            if (menu.category == Category.MAIN) {
-                totalEvent += 2023 * amount
+        if (getWeekOfDay(day) in DayOfWeek.FRIDAY..DayOfWeek.SATURDAY) {
+            var totalEvent = 0
+            orders.forEach { (menu, amount) ->
+                if (menu.category == Category.MAIN) {
+                    totalEvent += 2023 * amount
+                }
             }
+            return totalEvent
         }
-        return totalEvent
+        return 0
     }
 
     private fun calcSpecialEvent(day: Int): Int {

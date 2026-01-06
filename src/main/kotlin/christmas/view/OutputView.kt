@@ -34,4 +34,25 @@ object OutputView {
         println(OutputMessage.GIVE.toString())
         println(result)
     }
+
+    fun printEvent(event: Event) {
+        println()
+        println(OutputMessage.PROMOTION.toString())
+        val decimal = DecimalFormat("#,###")
+        if(event.christmas > 0) {
+            println("${OutputMessage.CHRISTMAS} -${decimal.format(event.christmas)}원")
+        }
+        if(event.weekday > 0) {
+            println("${OutputMessage.WEEKDAY} -${decimal.format(event.weekday)}원")
+        }
+        if(event.weekend > 0) {
+            println("${OutputMessage.WEEKEND} -${decimal.format(event.weekend)}원")
+        }
+        if(event.special > 0) {
+            println("${OutputMessage.SPECIAL} -${decimal.format(event.special)}원")
+        }
+        if(event.give > 0) {
+            println("${OutputMessage.GIVE_EVENT} -${decimal.format(event.give)}원")
+        }
+    }
 }

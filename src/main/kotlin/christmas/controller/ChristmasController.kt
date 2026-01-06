@@ -50,5 +50,6 @@ class ChristmasController {
         OutputView.printOrderList(OrderService.getOrders())
         OutputView.printOriginalPrice(originalPrice)
         OutputView.printGive(event)
+        OutputView.printEvent(event)
     }
 }
