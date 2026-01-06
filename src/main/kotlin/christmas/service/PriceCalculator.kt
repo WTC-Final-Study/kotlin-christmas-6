@@ -1,5 +1,6 @@
 package christmas.service
 
+import christmas.model.Event
 import christmas.model.Menu
 
 object PriceCalculator {
@@ -11,5 +12,15 @@ object PriceCalculator {
             totalPrice += pricePerAmount * amount
         }
         return totalPrice
+    }
+
+    fun getAfterEventPrice(originalPrice: Int, event: Event): Int {
+        var totalEvent = 0
+        totalEvent += event.christmas
+        totalEvent += event.weekend
+        totalEvent += event.weekday
+        totalEvent += event.special
+        return originalPrice - totalEvent
+
     }
 }

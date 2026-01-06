@@ -62,4 +62,11 @@ object OutputView {
         val decimal = DecimalFormat("#,###")
         println("-${decimal.format(totalPrice)}원")
     }
+
+    fun printAfterEvent(afterPrice: Int) {
+        println()
+        println(OutputMessage.EXPECT_PRICE.toString())
+        val decimal = DecimalFormat("#,###")
+        println("${decimal.format(afterPrice)}원")
+    }
 }

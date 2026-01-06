@@ -46,11 +46,13 @@ class ChristmasController {
 
     private fun printResult(day: Int, event: Event) {
         val originalPrice = PriceCalculator.calculateOriginalPrice(OrderService.getOrders())
+        val afterPrice = PriceCalculator.getAfterEventPrice(originalPrice, event)
         OutputView.printPreview(day)
         OutputView.printOrderList(OrderService.getOrders())
         OutputView.printOriginalPrice(originalPrice)
         OutputView.printGive(event)
         OutputView.printEvent(event)
         OutputView.printTotal(EventService.getTotalEventPrice(event))
+        OutputView.printAfterEvent(afterPrice)
     }
 }
