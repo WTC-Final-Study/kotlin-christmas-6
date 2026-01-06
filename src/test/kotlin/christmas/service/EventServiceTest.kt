@@ -22,4 +22,12 @@ class EventServiceTest {
         val test = EventService.calculateEvent(13, OrderService.getOrders())
         assertEquals(expect.weekday, test.weekday)
     }
+
+    @Test
+    fun `주말 할인 계산`() {
+        OrderService.checkOrder("티본스테이크-1,바비큐립-1,초코케이크-2,제로콜라-1")
+        var expect = Event(0,4046,4046,0,0)
+        val test = EventService.calculateEvent(15, OrderService.getOrders())
+        assertEquals(expect.weekend, test.weekend)
+    }
 }

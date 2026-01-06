@@ -15,7 +15,7 @@ class ChristmasController {
         println(OutputMessage.WELCOME.toString())
         val day = inputDay()
         inputOrder()
-        EventService.calculateEvent(day, OrderService.getOrders())
+        val event = EventService.calculateEvent(day, OrderService.getOrders())
         printResult(day)
     }
 
